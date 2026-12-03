@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiscordAnt: export Discord channels and messages to JSON (free Windows app)</title>
+<meta name="description" content="DiscordAnt exports a Discord channel&#x27;s message history, or everything one person said across a server, to JSON files with their pictures. It logs in through a normal browser (no token needed) and reads at a human pace. Free, open source, one-click Windows installer.">
+<link rel="canonical" href="https://gordoaf.github.io/DiscordAnt/">
+<link rel="icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DiscordAnt: export Discord channels and messages to JSON (free Windows app)">
+<meta property="og:description" content="DiscordAnt exports a Discord channel&#x27;s message history, or everything one person said across a server, to JSON files with their pictures. It logs in through a normal browser (no token needed) and reads at a human pace. Free, open source, one-click Windows installer.">
+<meta property="og:url" content="https://gordoaf.github.io/DiscordAnt/">
+<meta property="og:image" content="https://gordoaf.github.io/DiscordAnt/screenshot.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DiscordAnt", "description": "DiscordAnt exports a Discord channel's message history, or everything one person said across a server, to JSON files with their pictures. It logs in through a normal browser (no token needed) and reads at a human pace. Free, open source, one-click Windows installer.", "url": "https://gordoaf.github.io/DiscordAnt/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.0.4", "downloadUrl": "https://github.com/gordoaf/DiscordAnt/releases/latest", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://gordoaf.github.io/DiscordAnt/screenshot.png", "sameAs": ["https://github.com/gordoaf/DiscordAnt"], "author": {"@type": "Person", "name": "GordoAF", "url": "https://github.com/gordoaf"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I export a Discord channel to a file?", "acceptedAnswer": {"@type": "Answer", "text": "Install DiscordAnt, copy the channel's link in Discord (right-click the channel, Copy Link), paste it in, pick the dates and press Start queue. You get a .json file of the messages, oldest first."}}, {"@type": "Question", "name": "Can I save a whole server?", "acceptedAnswer": {"@type": "Answer", "text": "Add each channel you want. A batch keeps that set of channels, and one click later collects whatever is new in all of them."}}, {"@type": "Question", "name": "Can I get everything one person said in a server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A user job finds their messages with Discord's own search and saves each one with the conversation around it, as a .json file and a readable .md transcript."}}, {"@type": "Question", "name": "Does it need my Discord token or password?", "acceptedAnswer": {"@type": "Answer", "text": "No. You log in on Discord's own website, in the browser window DiscordAnt opens. It never asks for a token or a password."}}, {"@type": "Question", "name": "Does it save pictures and attachments?", "acceptedAnswer": {"@type": "Answer", "text": "Pictures (attachments and link previews) are saved to disk, full size if you like. Other attachments are listed in the file by name."}}, {"@type": "Question", "name": "How is it different from DiscordChatExporter?", "acceptedAnswer": {"@type": "Answer", "text": "DiscordChatExporter is the best-known exporter: fast, with many output formats, and it works by using an account's token. DiscordAnt never touches a token. It scrolls a real, logged-in browser the way a person would, which is slower, and it can also collect one person's messages across a server. Used with a personal account, both go against Discord's rules."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "About 10,000 to 15,000 messages an hour, on purpose. A queue can run overnight, and a stopped job carries on where it left off."}}, {"@type": "Question", "name": "Is it free? Does it work on Mac or Linux?", "acceptedAnswer": {"@type": "Answer", "text": "It is free and open source (MIT). The installer is for Windows 10 and 11; on Mac or Linux it can be run from source, untested."}}]}</script>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5d58;--card:#ffffff;--line:#e4e2dc;--accent:#1f6f43;--accent-fg:#fff;--warn-bg:#fff6e5;--warn-line:#e8c27a}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--fg:#ecebe6;--muted:#a9a8a1;--card:#1d1d1a;--line:#33332f;--accent:#3fa36c;--accent-fg:#0d0d0c;--warn-bg:#2a2414;--warn-line:#6e5a2a}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+header{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header img{width:88px;height:88px;border-radius:20px}
+h1{font-size:2.2rem;line-height:1.15;margin:0}
+.tag{color:var(--muted);margin:.3rem 0 0;font-size:1.1rem}
+.lead{font-size:1.08rem;margin:28px 0 20px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 28px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.shot{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 28px}
+h2{font-size:1.4rem;margin:36px 0 12px}
+ul{padding-left:1.2rem}li{margin:.3rem 0}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:14px 16px;margin:24px 0}
+.faq h3{font-size:1.05rem;margin:22px 0 4px}.faq p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--fg);display:block}
+.card strong{display:block;font-size:1.1rem;margin-bottom:4px}.card span{color:var(--muted);font-size:.95rem}
+footer{margin-top:48px;color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.png" alt="DiscordAnt logo" width="88" height="88">
+    <div>
+      <h1>DiscordAnt</h1>
+      <p class="tag">Save Discord conversations to files on your own PC.</p>
+    </div>
+  </header>
+  <p class="lead">DiscordAnt exports a Discord channel&#x27;s message history, or everything one person said across a server, to JSON files with their pictures. It logs in through a normal browser (no token needed) and reads at a human pace. Free, open source, one-click Windows installer.</p>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/gordoaf/DiscordAnt/releases/latest">Download for Windows</a>
+    <a class="btn" href="https://github.com/gordoaf/DiscordAnt">Source code and full guide on GitHub</a>
+  </div>
+    <img class="shot" src="screenshot.png" alt="The DiscordAnt window" width="990" height="860" loading="lazy">
+  <section>
+    <h2>What it does</h2>
+    <ul>
+      <li>Exports a channel over any dates, back to its very first message</li>
+      <li>Collects everything one person said across a server, with the conversation around it, as JSON and a readable transcript</li>
+      <li>Saves pictures (attachments and link previews), full size if you like</li>
+      <li>Batches: a saved set of channels you top up with one click</li>
+      <li>One archive on your PC: a stopped job carries on, nothing is collected twice</li>
+      <li>You log in on discord.com in its browser. No token, no password box</li>
+    </ul>
+  </section>
+  <div class="warn">Use it at your own risk. Discord does not allow automating a personal account. DiscordAnt goes slowly on purpose, but nobody can promise an account will not be limited or closed. Not affiliated with or endorsed by Discord.</div>
+  <section class="faq">
+    <h2>Questions people ask</h2>
+      <h3>How do I export a Discord channel to a file?</h3>
+      <p>Install DiscordAnt, copy the channel&#x27;s link in Discord (right-click the channel, Copy Link), paste it in, pick the dates and press Start queue. You get a .json file of the messages, oldest first.</p>
+      <h3>Can I save a whole server?</h3>
+      <p>Add each channel you want. A batch keeps that set of channels, and one click later collects whatever is new in all of them.</p>
+      <h3>Can I get everything one person said in a server?</h3>
+      <p>Yes. A user job finds their messages with Discord&#x27;s own search and saves each one with the conversation around it, as a .json file and a readable .md transcript.</p>
+      <h3>Does it need my Discord token or password?</h3>
+      <p>No. You log in on Discord&#x27;s own website, in the browser window DiscordAnt opens. It never asks for a token or a password.</p>
+      <h3>Does it save pictures and attachments?</h3>
+      <p>Pictures (attachments and link previews) are saved to disk, full size if you like. Other attachments are listed in the file by name.</p>
+      <h3>How is it different from DiscordChatExporter?</h3>
+      <p>DiscordChatExporter is the best-known exporter: fast, with many output formats, and it works by using an account&#x27;s token. DiscordAnt never touches a token. It scrolls a real, logged-in browser the way a person would, which is slower, and it can also collect one person&#x27;s messages across a server. Used with a personal account, both go against Discord&#x27;s rules.</p>
+      <h3>How long does it take?</h3>
+      <p>About 10,000 to 15,000 messages an hour, on purpose. A queue can run overnight, and a stopped job carries on where it left off.</p>
+      <h3>Is it free? Does it work on Mac or Linux?</h3>
+      <p>It is free and open source (MIT). The installer is for Windows 10 and 11; on Mac or Linux it can be run from source, untested.</p>
+  </section>
+  <section>
+    <h2>More ants</h2>
+    <p>Small, free tools that save things from the web to your own PC.</p>
+    <div class="cards">
+      <a class="card" href="https://gordoaf.github.io/X-Ant/"><strong>X-Ant</strong><span>Save an X (Twitter) account&#x27;s posts and pictures to files on your own PC.</span></a>
+      <a class="card" href="https://gordoaf.github.io/RedAnt/"><strong>RedAnt</strong><span>One click saves a web page, with its pictures, as a clean text file for an AI chat.</span></a>
+    </div>
+  </section>
+  <footer>DiscordAnt 1.0.4 · MIT licence · <a href="https://github.com/gordoaf/DiscordAnt">github.com/gordoaf/DiscordAnt</a> · <a href="https://gordoaf.github.io/">All ants</a></footer>
+</main>
+</body>
+</html>

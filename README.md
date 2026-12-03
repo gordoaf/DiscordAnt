@@ -2,7 +2,11 @@
 
 # DiscordAnt
 
-DiscordAnt saves Discord conversations to files on your own PC.
+DiscordAnt saves Discord conversations to files on your own PC. It exports a
+channel's message history, or everything one person said across a server, to
+JSON files with their pictures, so you can back them up, archive them or
+search them later. It is free and open source, with a one-click Windows
+installer.
 
 It opens a real browser, you log in as yourself, and it scrolls back through a
 channel at the pace of a person reading, saving what it sees. It can collect:
@@ -396,6 +400,55 @@ is still useful when Discord changes its page layout or search controls.
 | `app/keep_awake.py` | Stops the PC sleeping |
 | `app/appinfo.py` | Name and version |
 | `build.py`, `installer/` | The build and the installer |
+
+## Questions people ask
+
+**How do I export a Discord channel to a file?**
+Install DiscordAnt, copy the channel's link in Discord (right-click the
+channel, **Copy Link**), paste it in, pick the dates and press **Start
+queue**. You get a `.json` file of the messages, oldest first.
+
+**Can I save a whole server?**
+Add each channel you want. A batch keeps that set of channels, and one click
+later collects whatever is new in all of them.
+
+**Can I get everything one person said in a server?**
+Yes. A user job finds their messages with Discord's own search and saves each
+one with the conversation around it, as a `.json` file and a readable `.md`
+transcript.
+
+**Does it need my Discord token or password?**
+No. You log in on Discord's own website, in the browser window DiscordAnt
+opens. It never asks for a token or a password.
+
+**Does it save pictures and attachments?**
+Pictures (attachments and link previews) are saved to disk, full size if you
+like. Other attachments are listed in the file by name.
+
+**How is it different from DiscordChatExporter?**
+DiscordChatExporter is the best-known exporter: fast, with many output
+formats, and it works by using an account's token. DiscordAnt never touches a
+token. It scrolls a real, logged-in browser the way a person would, which is
+slower, and it can also collect one person's messages across a server. Used
+with a personal account, both go against Discord's rules.
+
+**How long does it take?**
+About 10,000 to 15,000 messages an hour, on purpose. A queue can run
+overnight, and a stopped job carries on where it left off.
+
+**Is it free? Does it work on Mac or Linux?**
+It is free and open source (MIT). The installer is for Windows 10 and 11; on
+Mac or Linux you can [run it from source](#run-it-from-source), untested.
+
+## More ants
+
+Small, free tools that save things from the web to your own PC:
+
+- **[X-Ant](https://github.com/gordoaf/X-Ant)**: an X (Twitter) account's
+  posts and pictures, back to its first post, without the X API.
+- **[RedAnt](https://github.com/gordoaf/RedAnt)**: a Chrome extension that
+  saves a Reddit thread, a Reddit profile or any web page, with its pictures,
+  as a clean file for an AI chat.
 
 ## Licence
 
